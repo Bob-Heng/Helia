@@ -1,0 +1,18 @@
+* text=auto
+*.js text eol=lf
+*.mjs text eol=lf
+*.html text eol=lf
+*.css text eol=lf
+*.json text eol=lf
+*.md text eol=lf
+LICENSE text eol=lf
+*.txt text eol=lf
+*.py text eol=lf
+*.cmd text eol=crlf
+*.jpg binary
+*.webp binary
+*.png binary
+*.mp3 binary
+*.gz binary
+*.pgz binary
+apps/helia/THREE-LICENSE.txt -text

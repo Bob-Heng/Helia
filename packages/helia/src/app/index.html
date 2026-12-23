@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no,viewport-fit=cover">
+<title>澄屿 HELIA · 太阳朋克立体都市</title>
+<style>/*STYLE*/</style>
+</head>
+<body class="cover">
+<canvas id="city" tabindex="0" aria-label="澄屿三维城市漫游"></canvas>
+<div id="shade"></div>
+<div id="fieldStop" aria-hidden="true"></div>
+<div id="chrome">
+<header>
+<button id="home" aria-label="返回扉页">
+<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><path d="M3 27h42M6 32c11 0 16-1 23-5M10 38c9-1 18-4 26-11M18 43c7-3 17-9 23-16M12 24a12 12 0 0 1 24 0M24 3v5M13.5 6l2.5 4.3M6 13l4 2.4M3 22l5 .4M34.5 6 32 10.3M42 13l-4 2.4M45 22l-5 .4"/></svg>
+<span class="brand">HELIA</span>
+<span id="locator"><strong id="where"></strong><small id="elevation"></small></span>
+</button>
+<nav>
+<button class="glass" id="filmOpen" title="城市图集与城市手记 B" aria-label="城市图集与城市手记"><i data-icon="play"></i><span>城市图集</span></button>
+<button class="round" id="day" title="切换光照 T" aria-label="切换光照" data-icon="sun"></button>
+<button class="round" id="sound" title="开启环境声" aria-label="环境声" data-icon="mute"></button>
+<button class="round" id="help" title="漫游设置与操作" aria-label="设置与操作" data-icon="settings"></button>
+<button class="round" id="fullscreen" title="全屏" aria-label="全屏" data-icon="expand"></button>
+</nav>
+</header>
+<section id="intro">
+<div class="kicker"><b></b>SOLARPUNK<span> / </span> CITY WALK</div>
+<h1>澄屿</h1>
+<p>太阳朋克立体都市</p>
+<div class="buttons">
+<button class="primary" id="start">步入城市<i data-icon="arrow"></i></button>
+<button class="glass" id="guide"><i data-icon="map"></i>城市导览</button>
+<button class="glass" id="streetMenu"><i data-icon="route"></i>道路漫游</button>
+</div>
+</section>
+<footer id="coverfoot">
+<div class="keyline"><span class="desktop"><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> 移动 <i></i> 鼠标环视 <i></i> <kbd>M</kbd> 导览</span><span class="mobile">左侧摇杆移动　·　右侧滑动环视</span></div>
+<div id="carousel"><button id="prev" class="round" data-icon="back" aria-label="上一视角"></button><span id="slide">01 <em>/</em> 03</span><button id="next" class="round" data-icon="arrow" aria-label="下一视角"></button></div>
+</footer>
+<div id="walk">
+<div id="pathPill" hidden>
+ <button id="showTrip" title="查看路线 (N)" aria-label="查看引路详情">
+  <svg id="turnGuide" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 2 28 28 16 22 4 28Z" fill="currentColor" stroke="none"/></svg>
+  <span><strong id="tripStep"></strong><small id="tripHint"></small></span>
+ </button>
+ <button id="tripCancel" title="结束引路" aria-label="结束引路" data-icon="x"></button>
+</div>
+<div class="controls">
+<button class="glass" id="mapbutton" title="城市导览 (M)" aria-label="城市导览"><i data-icon="map"></i>导览<kbd>M</kbd></button>
+<button class="glass" id="roadReopen" title="用车 (V)" aria-label="用车"><i data-icon="route"></i>用车<kbd>V</kbd></button>
+<button class="glass" id="fly"><i data-icon="fly"></i><span>飞行</span><kbd>F</kbd></button>
+</div>
+<button id="compass" title="城市导览" aria-label="打开导览"><canvas id="minimap" width="300" height="300"></canvas><b>N</b></button>
+<div id="hints"></div>
+<div id="actions"></div>
+<div id="ride"><div id="progress"></div><span></span></div>
+<button id="pedal" class="glass" aria-label="刹车">刹车</button>
+<div id="joystick"><i></i></div>
+<div id="vertical"><button id="up" class="round" data-icon="up" aria-label="上升"></button><button id="down" class="round" data-icon="down" aria-label="下降"></button></div>
+</div>
+<section id="cutaway">
+<div id="sectionTitle"></div>
+<div id="roadScope" hidden><button id="fitRoad" type="button">全路网</button><button id="tagRoad" aria-pressed="true" type="button">标注</button></div>
+<div id="roadPins" aria-hidden="true" hidden></div>
+<div class="cutbar"><button data-cut="1">采光商街</button><button data-cut="2">道路与车库</button><button data-cut="3">地铁线</button><button id="return">退出剖视 <i data-icon="x"></i></button></div>
+</section>
+<div id="toast" role="status"></div>
+</div>
+<div id="dialog" hidden>
+<!--NOTEBOOK-->
+<section class="panel" id="drivePanel" hidden>
+<div class="panelhead"><h2>道路漫游 <small>HELIA BY ROAD</small></h2><button class="waySwitch" id="toGates" aria-expanded="false" aria-controls="gateLayout">查看出入口</button><button class="close" data-icon="x" aria-label="关闭"></button></div>
+<div id="journey" class="planner">
+<div class="roadOptions">
+<div class="destPair">
+<label>出发<select aria-label="出发" id="journeyFrom"></select></label>
+<button id="reverse" aria-label="交换起点和终点" title="交换起点和终点">⇄</button>
+<label>到达<select aria-label="到达" id="journeyTo"></select></label>
+</div>
+<div id="journeyPolicy" class="routePolicy" role="group" aria-label="路线偏好"><button type="button" data-policy="surface" aria-pressed="true" title="外围岛屿之间走地面道路和跨海桥">地面优先</button><button type="button" data-policy="fast" aria-pressed="false" title="按预计用时选路，可经过地下道路">时间优先</button></div>
+<div id="lines"></div>
+<div class="tripStart"><button id="driveNow">自己驾驶</button><button id="rideNow">观光乘车<i data-icon="arrow"></i></button><span id="distance"></span></div>
+<div class="moreWays"><button id="walkStop">步行查看起点</button><button id="skyStop">俯看终点街区</button><button id="tideLift" title="从潮汐交易所 P1 车位上车，按 R 或 X 选层">体验车辆升降机</button></div>
+</div>
+<div class="roadPath">
+<canvas id="journeyMap" aria-label="地面与隧道路网图"></canvas>
+<div class="driveKey"><span>内环</span><span>主干道</span><span>联络道</span><span>地面</span></div>
+<p id="jumpLabel">点选沿途节点，可从这里开始乘坐</p>
+<div id="roadLegs"></div>
+</div>
+</div>
+<div id="gateLayout" hidden>
+<div class="gateChoices">
+<div id="gateList" aria-label="出入口"></div>
+<div id="gateInfo">
+<div id="gateTitle" aria-live="polite"></div>
+<span id="gateStreet"></span>
+</div>
+<div class="gateActions"><button id="gateDrive">乘车通过</button><button id="gateWalk">到路边</button><button id="gateFly">俯瞰</button></div>
+</div>
+<div class="gateAtlas">
+<canvas id="gateSheet" width="1190" height="778" aria-label="中央岛路网与外围出入口"></canvas>
+<div class="driveKey"><span>内环</span><span>主干道</span><span>联络道</span><span>地面</span><button id="gateCut">查看地下剖面</button></div>
+<div id="gateDirections">
+<div><strong>入地后首块选道牌</strong><canvas id="lanePreview" width="1024" height="256" aria-label="左右车道预告"></canvas></div>
+<div>
+<div id="directoryMode" role="group" aria-label="沿线停车索引"><button type="button" aria-pressed="true">先到车库</button><button type="button" aria-pressed="false">后续车库</button></div>
+<span id="parkRouteHint">点楼名预览路线</span><div id="zoneDirectory" aria-live="polite"></div>
+</div>
+</div>
+<p id="gateTip"></p>
+</div>
+</div>
+<p class="roadKeys"><strong>自驾</strong>　W 加速 · S 刹车或倒车 · A / D 转向 · 空格制动 · Q 回看 · C 跟车视角 · E 下车<br>只想看风景时，按 R 开启转向辅助，自己控制车速。沿途可按 V 更改目的地。<br><strong>选线</strong>　外岛之间默认经跨海桥。选择时间优先时，路线也可经过中央岛地下。<br><strong>车库</strong>　潮汐交易所设有两座车辆升降机。关闭导航后，停在候梯区，按 R 或 X 选层。<br><strong>观光</strong>　乘车途中可拖动环视　·　R 下一节点　·　X 直达终点　·　C 切换全景　·　V 选线</p>
+</section>
+
+<section class="panel small" id="navPanel" hidden>
+<div class="panelhead"><h2>沿途导航 <small>ISLAND EV</small></h2><button class="close" data-icon="x" aria-label="关闭"></button></div>
+<label id="destination">选择目的地<select id="evTarget" aria-label="自驾导航目的地"></select></label>
+<div id="evPolicy" class="routePolicy" role="group" aria-label="路线偏好"><button type="button" data-policy="surface" aria-pressed="true" title="外围岛屿之间走地面道路和跨海桥">地面优先</button><button type="button" data-policy="fast" aria-pressed="false" title="按预计用时选路，可经过地下道路">时间优先</button></div>
+<canvas id="routeSheet" aria-label="从当前车位继续行驶的路线"></canvas>
+<div id="navLength"></div>
+<div class="navFooter"><button class="primary" id="navApply">从这里导航</button><button id="navClear">关闭导航</button></div>
+</section>
+<section class="panel" id="footPanel" hidden>
+ <div class="panelhead"><h2 id="footTarget">步行引路</h2><button class="close" data-icon="x" aria-label="关闭"></button></div>
+ <div id="footModes" role="group" aria-label="引路方式">
+  <button data-mode="rail" aria-pressed="true">步行与公共交通</button><button data-mode="walk" aria-pressed="false">只走路</button><button data-mode="lift" aria-pressed="false" title="使用电梯，避开楼梯和扶梯">避开楼梯</button>
+ </div>
+ <div class="tripGrid">
+  <div class="tripPaper">
+   <canvas id="tripMap" width="944" height="746" aria-label="推荐路线概图"></canvas>
+   <div class="tripLegend"><i></i>步行<em></em>换层或换乘</div>
+  </div>
+  <div class="tripDetail">
+   <div id="tripDistance" role="status"></div>
+   <ol id="tripItems"></ol>
+   <p id="tripAdvice"></p>
+  </div>
+ </div>
+ <div class="tripFoot"><button id="returnAtlas">换个地点</button><button id="endTrip" hidden>结束引路</button><button class="primary" id="beginTrip" disabled>开始引路</button></div>
+</section>
+<section class="panel" id="stationPanel" hidden>
+<div class="panelhead"><h2 id="stationTitle">车站平面</h2><button id="wholeMap">全城导览</button><button class="close" data-icon="x" aria-label="关闭"></button></div>
+<div id="stationPlanner"></div>
+</section>
+<section class="panel" id="mapPanel" hidden>
+<div class="panelhead"><h2>城市导览 <small>HELIA CITY GUIDE</small></h2><button id="tripCurrent" hidden>当前路线</button><button hidden id="hereStation" aria-label="查看本站分层平面图">本站平面</button><button id="storyMap" aria-label="查看街角人物">街角人物</button><button class="close" data-icon="x" aria-label="关闭"></button></div>
+<div id="tabs"><button data-tab="0">地面街区</button><button data-tab="1">空中步道</button><button data-tab="2">地下商街</button><button data-tab="3">交通系统</button><div id="networks" role="group" aria-label="交通系统图层" hidden><button data-network="3">地铁与轨道</button><button data-network="4">道路与车库</button><button data-network="5">水上交通</button></div></div>
+<div class="atlas-head"><div id="districts"></div><input type="search" id="searchCity" aria-label="搜索全城地点" placeholder="搜索地点、设施或线路" autocomplete="off"></div>
+<div class="mapbody">
+<div id="mapwrap"><canvas id="paper" aria-hidden="true"></canvas><svg id="plan" role="group" aria-label="澄屿导览图，可拖动、滚轮或双指缩放"></svg><div class="north">↑<br>N</div><div id="scale" class="scale">100 m</div><div id="zoomer"><button id="zoomIn" aria-label="放大地图">+</button><button id="zoomFit" aria-label="还原地图" data-icon="expand"></button><button id="zoomOut" aria-label="缩小地图">−</button></div></div>
+<aside><div id="list"></div><div class="selected"><div id="tag"></div><h3 id="selection"></h3><p id="desc"></p><div class="whereTo"><button id="walkTo" class="primary"><i data-icon="route"></i>沿途引路</button><button id="warp" class="primary">直接前往<i data-icon="arrow"></i></button></div></div></aside>
+</div>
+<div class="mapfooter"><b>地下剖视</b><button data-cut="1">商业夹层</button><button data-cut="2">道路与车库</button><button data-cut="3">地铁站</button><span id="key"></span></div>
+</section>
+<section class="panel small" id="preferences" hidden>
+<div class="panelhead"><h2>漫游设置</h2><button class="close" data-icon="x" aria-label="关闭"></button></div>
+<div class="prefline"><strong>光照</strong><div><button data-light="0">晴昼</button><button data-light="1">霞光</button><button data-light="2">夜幕</button></div></div>
+<div class="prefline"><strong>画质</strong><div role="group" aria-label="漫游画质" id="quality"><button data-q=".74">低</button><button data-q="1">中</button><button data-q="1.36">高</button></div></div>
+<p class="qualityNote" id="qualityHint" aria-live="polite"></p>
+<label class="prefline"><strong>视角灵敏度</strong><input type="range" min=".4" max="2" step=".1" value="1" id="sensitivity"></label>
+<div class="tips">
+<h3>如何参观</h3>
+<div class="desktop">
+<p><b>P</b> 漫游设置。<b>W A S D</b> 移动，按住 <b>Shift</b> 加速。拖动鼠标或用方向键环视。点击画面锁定鼠标，按 <b>Esc</b> 释放。</p>
+<p>走近电梯后等门打开，步入轿厢，按 <b>E</b> 选层。按 <b>M</b> 导览，<b>V</b> 自驾、乘车或查看出入口，<b>F</b> 飞行，<b>空格 / C</b> 升降，<b>T</b> 切换光照，<b>H</b> 隐藏界面。</p>
+</div>
+<p class="mobile">拖动左下角摇杆移动，滑动画面转动视角。进入轿厢后点选楼层，站台门开启时可直接走进列车。飞行时使用右侧升降键。</p>
+<p>在地面接驳站或车库靠近岛行共享车，按 <b>E</b> 上车。W 加速，S 刹车后继续按住可倒车，A / D 转向，空格制动，Q 回看，C 切换视角。按 V 设目的地，R 可辅助转向。停稳后按 E 下车。触屏用左侧摇杆驾驶。按 V 选择“体验车辆升降机”，可随车升降到深层车库。</p>
+<p>按 <b>B</b> 打开城市图集，在“导视图册”里选地铁站与入口。中间是楼梯，右侧扶梯自动载人，走近闸机即可通过。点小地图可以看本站平面图。地铁、星弦快线与海环线都能在开门后直接走上车，靠近空座按 <b>E</b> 坐下或起身。</p>
+<p>想看商场的立体空间，可在导览里选“琥珀环庭”，走到中庭西北角的电梯旁。想跨海，可从市集地铁站往西埠或东洲，或从星弦北汀站前往北岸。湾线 F1 的船停稳后，可从桥板登船。候车、候船时可以选择快进，移动即恢复。</p>
+</div>
+<button id="visitBook"><i data-icon="play"></i>城市图集与城市手记<kbd>B</kbd></button>
+<button class="primary" id="resume">返回 <i data-icon="arrow"></i></button>
+</section>
+<section class="panel small" id="choice" hidden>
+<div class="panelhead"><h2 id="choiceName">选择楼层</h2><button class="close" data-icon="x" aria-label="关闭"></button></div>
+<div id="choices"></div>
+</section>
+</div>
+<div id="fade"></div>
+<div id="loading"><div>
+<span>H E L I A</span>
+<div id="loadbar" role="progressbar" aria-label="载入城市" aria-valuemin="0" aria-valuemax="100"><i></i></div>
+<p id="status" role="status">正在营造澄屿</p>
+<div id="bootOptions"><div id="bootQuality" role="group" aria-label="启动画质">
+<b>画质</b><button data-start=".74">低</button><button data-start="1">中</button><button data-start="1.36">高</button>
+</div><p id="bootHint">漫游画质</p></div>
+<button id="restartLow" hidden>用低画质重新打开</button>
+</div></div>
+<script>/*APPLICATION*/</script>
+</body></html>

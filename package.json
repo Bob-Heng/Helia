@@ -1,0 +1,31 @@
+{
+  "name": "helia-garden-city",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "build": "npm run build:city && npm run build:signs",
+    "build:city": "node packages/helia/tools/build.mjs",
+    "build:signs": "node packages/helia/tools/signbook.mjs",
+    "deps": "node packages/helia/tools/project/graph.mjs",
+    "docs:map": "node packages/helia/tools/project/manual.mjs",
+    "check:generated": "cd packages/helia && node tools/traffic/streetRuns.mjs && node tools/traffic/coastTraffic.mjs && node tools/traffic/crossingTimes.mjs",
+    "check:signs": "node packages/helia/tools/signRanges.mjs --check",
+    "check:build": "node packages/helia/tools/build.mjs --check && node packages/helia/tools/signbook.mjs --check",
+    "verify": "npm run check:generated && npm run check:signs && npm run check:build",
+    "release": "npm run build && python -B packages/helia/tools/release.py"
+  },
+  "dependencies": {
+    "three": "0.180.0"
+  },
+  "devDependencies": {
+    "esbuild": "0.25.9",
+    "sharp": "0.34.5"
+  },
+  "license": "LicenseRef-MITNC-1.0",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Bob-Heng/Helia.git"
+  },
+  "description": "澄屿 Helia · A walkable solarpunk city in Three.js"
+}

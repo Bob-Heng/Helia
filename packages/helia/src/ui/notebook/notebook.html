@@ -1,0 +1,58 @@
+<section class="panel" id="notebook" role="dialog" aria-modal="true" aria-label="澄屿城市图集与城市手记" hidden>
+ <div class="roomHead">
+  <div class="roomMark"><span class="roomSun"></span> HELIA</div>
+  <div class="roomTabs" role="group" aria-label="选择内容">
+   <button data-page="cinema">城市图集</button><button data-page="people">街角人物</button><button data-page="signs">导视图册</button><button data-page="notes">城市手记</button>
+  </div>
+  <button class="close" id="leaveRoom" aria-label="返回漫游" data-icon="x"></button>
+ </div>
+ <div class="roomBody">
+  <article data-spread="cinema">
+   <div class="cinemaSplit">
+    <main class="filmMain">
+     <div class="paperTitle"><h2>从这里出发</h2><span lang="en">City views</span><time>25 处取景点</time></div>
+     <div class="screen">
+      <img class="still" id="filmStill" alt="">
+     </div>
+     <div class="shotRow">
+      <div><small id="filmIndex"></small><h3 id="filmLocation"></h3></div>
+      <div class="shotArrows"><button id="prevFrame" title="上一景" aria-label="上一景" data-icon="back"></button><button id="nextFrame" title="下一景" aria-label="下一景" data-icon="arrow"></button></div>
+     </div>
+     <p class="filmRemark" id="shotNote"></p>
+     <div class="walkFrom">
+      <button class="inkAction" id="joinFilm">走进画面<i data-icon="arrow"></i></button>
+      <button id="joinCar" hidden>坐进这班地铁<i data-icon="arrow"></i></button>
+      <button id="joinStreet" hidden>走到人物身边<i data-icon="arrow"></i></button>
+     </div>
+    </main>
+    <div class="filmIndex">
+     <label><b>镜头</b><select id="filmChapters" aria-label="按章节浏览取景点"></select></label>
+     <div id="filmList" aria-label="选择镜头"></div>
+    </div>
+   </div>
+  </article>
+  <article data-spread="people" hidden>
+   <div class="paperTitle"><h2>街角人物</h2><span>People of Helia</span></div>
+   <p class="roomIntro">选一幕走到他们身旁。停留片刻，看他们的动作，或沿街继续漫游。</p>
+   <div id="personList"></div>
+  </article>
+  <article data-spread="signs" hidden>
+   <div class="paperTitle"><h2>街区与站台</h2><span>Wayfinding</span></div>
+   <div class="atlasTools">
+    <div class="plateTabs" role="group" aria-label="导视种类">
+     <button data-section="line">地铁</button><button data-section="district">街区图</button><button data-section="stop">接驳站</button>
+    </div>
+    <select id="atlasPlace" aria-label="选择地点"></select>
+   </div>
+   <div class="atlasDetail" id="atlasDetail"></div>
+   <div class="walkFrom"><button class="inkAction" id="toMarker"></button><button id="alsoRoad" hidden>查看出入口<i data-icon="arrow"></i></button></div>
+  </article>
+  <article data-spread="notes" hidden>
+   <div class="paperTitle"><h2>一座港口长成的城市</h2><span>City notes</span></div>
+   <div class="readSpread">
+    <div id="noteIndex"></div>
+    <div id="readNote"></div>
+   </div>
+  </article>
+ </div>
+</section>

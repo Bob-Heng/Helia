@@ -1,0 +1,38 @@
+# Local dependencies and intermediate outputs
+node_modules/
+work/
+__pycache__/
+*.py[cod]
+*.log
+*.partial
+*.pending
+*.zip
+*.tmp
+desktop.ini
+Thumbs.db
+.DS_Store
+
+# Local workspace only
+/待清理/
+/experiments/
+/AGENTS.md
+/docs/intent/
+/docs/impl/
+/docs/spec/*
+!/docs/spec/模块索引.md
+/docs/README.md
+/docs/intro/工程参考.md
+/docs/intro/建筑与城市入门.md
+
+# Built pages and optional production material
+/apps/helia/*.html
+/apps/helia/model/
+/apps/helia/preview/
+/packages/helia/film/
+*.mp4
+*.flac
+*.glb
+*.blend
+*.pptx
+*.docx
+*.pdf
